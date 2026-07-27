@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XOXO, My Chic Diary</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Dancing+Script:wght@600;700&family=Fredoka:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,400&family=Sniglet:wght@800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Floating Star & Heart Particles Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Sidebar Toggle Button -->
+  <button class="drawer-toggle" id="drawer-btn">📖 Entries Menu</button>
+
+  <!-- Context Menu Sidebar -->
+  <aside class="sidebar-drawer" id="sidebar">
+    <div class="sidebar-header">
+      <h2>Saved Entries</h2>
+      <button class="close-drawer-btn" id="close-drawer">✕</button>
+    </div>
+    <button class="action-btn create-btn" id="sidebar-new-btn">+ Create New Page</button>
+    <ul class="entries-list" id="entries-container"></ul>
+  </aside>
+
+  <!-- Main Viewport Area -->
+  <main class="viewport">
+    
+    <!-- Hanging Bookmarks -->
+    <nav class="bookmarks-container">
+      <button class="bookmark" id="bm-cover">💖 Cover</button>
+      <button class="bookmark" id="bm-latest">✨ Latest Page</button>
+      <button class="bookmark" id="bm-new">✏️ Spill Tea</button>
+    </nav>
+
+    <div class="diary-container" id="diary">
+      
+      <!-- 1. COVER PAGE VIEW -->
+      <section class="cover-page" id="cover-view">
+        <div class="lace-border"></div>
+        <h1 class="cover-title">Dear Diary...</h1>
+        <p class="cover-subtitle">XOXO, Keep It Secret 💋</p>
+        
+        <button class="tich-button" id="start-btn">
+          Open My Diary ✨
+        </button>
+      </section>
+
+      <!-- 2. OPEN BOOK VIEW -->
+      <section class="book-interface" id="book-view">
+        <div class="lace-border"></div>
+
+        <!-- LEFT PAGE -->
+        <article class="book-page left-page">
+          <div class="spine-shadow right"></div>
+          
+          <header class="editor-toolbar">
+            <button class="font-btn active" data-font="bubble">Bubble</button>
+            <button class="font-btn" data-font="cursive">Cursive</button>
+            <button class="font-btn" data-font="serif">Serif</button>
+            <button class="font-btn" data-font="luxury">Luxury</button>
+          </header>
+
+          <input type="text" id="entry-title" class="title-input font-style-bubble" placeholder="Page Title..." />
+          <textarea id="entry-body" class="editor-body font-style-bubble" placeholder="Spill the tea here..."></textarea>
+          
+          <footer class="page-footer">
+            <button class="action-btn" id="add-sticker-btn">📷 Add Sticker</button>
+            <input type="file" id="image-upload" accept="image/*" />
+            <button class="action-btn save-btn" id="save-entry-btn">💾 Save Entry</button>
+          </footer>
+        </article>
+
+        <!-- RIGHT PAGE -->
+        <article class="book-page right-page">
+          <div class="spine-shadow left"></div>
+          
+          <header class="right-page-header">
+            <span id="page-timestamp">Date: Today</span>
+            <span id="page-number-display">Page 1</span>
+          </header>
+          
+          <div class="canvas-area" id="canvas-area">
+            <p class="sticker-hint" id="sticker-hint">
+              Your added photos & stickers appear here! Drag to move.
+            </p>
+            
+            <div class="polaroid-frame" id="polaroid" style="display:none;">
+              <button class="remove-sticker-btn" id="remove-sticker-btn" title="Remove Sticker">✕</button>
+              <img src="" id="polaroid-img" class="polaroid-img" alt="Uploaded sticker" />
+              <div class="polaroid-label">Memory ✨</div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <button class="nav-arrow" id="prev-page-btn" title="Previous Page">❮</button>
+            <span class="nav-hint">Pages</span>
+            <button class="nav-arrow" id="next-page-btn" title="Next Page">❯</button>
+          </footer>
+        </article>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
